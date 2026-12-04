@@ -100,7 +100,7 @@ If your agent drifts — PLD makes the drift visible and recoverable.
 
 ## 🔗 Concrete Implementations
 
-PLD defines the behavioral contract. The following repositories implement specific layers of that contract as working tools:
+The following repositories provide working tools for failure detection, diagnosis, repair support, and execution quality assessment. These capabilities address complementary aspects of the PLD research framework:
 
 | Repository | Implements | Description |
 |---|---|---|
@@ -358,8 +358,8 @@ Once structured events flow, the system becomes measurable:
 <img src="docs/metrics/visuals/dashboard_mockup.svg" width="100%" alt="PLD Analytics Dashboard View" />
 
 * **PRDR — Post-Repair Drift Recurrence**
-* **VRL — Visible Repair Load**
-* **FR — Failover Rate**
+* **VRL — Recovery Latency**
+* **FR — Failover Recurrence Index**
 
 Metrics cookbook → `docs/metrics/pld_operational_metrics_cookbook.md`
 
