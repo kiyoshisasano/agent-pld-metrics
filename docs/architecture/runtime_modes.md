@@ -7,8 +7,7 @@ Layer: Docs / Architecture
 
 ## 0. Overview
 
-This document describes **two runtime architectural modes** for integrating the PLD (Predictive Lifecycle Drift) runtime into an application:
-
+This document describes **two runtime architectural modes** for integrating the PLD (Phase Loop Dynamics) runtime into an application:
 * **Observer Mode (Async)** — Non-blocking, fire-and-forget PLD processing
 * **Governor Mode (Sync)** — Blocking, gatekeeping PLD processing
 
