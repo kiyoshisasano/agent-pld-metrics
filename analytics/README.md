@@ -64,7 +64,7 @@ They SHOULD be used **after** metrics are computed, not before.
 | Goal | Start Here | Next |
 |------|-----------|------|
 | Benchmark system behavior | `multiwoz_2.4_n200/README.md` | Compare results to runtime logs |
-| Understand PLD in a real applied system | `case_study_end_to_end.md` | Map insights to runtime design |
+| See how PLD could be integrated into an applied system | `case_study_end_to_end.md` | Map insights to runtime design |
 | Build dashboards or operational metrics | `/quickstart/metrics/` | `/docs/07_pld_operational_metrics_cookbook.md` |
 
 ---
