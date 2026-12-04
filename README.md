@@ -220,7 +220,7 @@ PLD defines three authoritative patterns for fixing drift, allowing you to balan
 
 ### 🧪 Minimal Example: The Repair Loop in Action
 
-A micro-scale real-world example showing how PLD governs behavior:
+An illustrative hotel-search scenario showing how PLD represents drift detection, repair, evaluation, and continuation:
 
 ```jsonc
 // 1️⃣ Agent attempts API call — "parking" is missing
