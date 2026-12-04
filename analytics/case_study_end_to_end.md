@@ -179,64 +179,15 @@ sequenceDiagram
     LLM-->>User: Repaired + aligned response
 ```
 > The runtime loop is now visible, explainable, repeatable, and debuggable.
+## 6 — Evaluation Plan
 
----
+The proposed evaluation compares agent behavior before and after PLD integration, focusing on drift recurrence, recovery latency, and reentry outcomes.
 
-## 5 — Final Runtime Architecture (With PLD)
-```mermaid
-flowchart TD
-    User --> Detect["Detect Drift (D*)"]
-    Detect -->|drift| Repair["Repair Strategy (R*)"]
-    Repair --> Reentry["Reentry Confirmation (RE*)"]
-    Detect -->|no drift| Task["Normal Task Execution"]
-    Reentry --> Task
-    Task --> Outcome[(Outcome + Telemetry OUT*)]
-```
+Quantitative results require documented execution traces, measurement procedures, and versioned metric definitions.
 
-Key transition:
-> The system shifts from uncontrolled generation → to a policy-driven runtime loop.
+## 7 — Engineering Implications
 
----
-
-## 6 — Outcome Metrics (Observed Results)
-
-⚠️ **These numbers reflect one deployment context.**
-They are not benchmarks — your operational results will vary based on model, tools, memory strategy, user behavior, and domain constraints.
-
-| Metric | Before (Observed) | After PLD (Observed) | Interpretation |
-|--------|-------------------|----------------------|----------------|
-| PRDR | **0.78 → 0.21** | Repairs succeeded rather than escalating |
-| VRL | **0.04 → 0.63** | Repairs became visible and interpretable |
-| REI | **0.00 → 0.84** | Successful structured reentry regained stable state |
-
-
-PLD does not eliminate failure —
-it ensures failure becomes:
-- observable,
-
-- recoverable,
-
-- repeatable,
-
-- measurable.
-
----
-
-## 7 — Operational Meaning
-```md
-Engineering → Controlled retry loop with structured boundaries  
-Product → Transparent repair UX improves trust  
-SRE/Operations → Logs become actionable telemetry, not guesswork
-```
-Instead of saying:
-> "The model is unpredictable."
-…teams can now ask:
-> "Which drift type is driving instability, and is the repair strategy insufficient?"
-
----
-
-## 8 — Lessons Learned
----
+The integration pattern provides a structured approach to drift detection, repair routing, recovery assessment, and continuation decisions. Its effectiveness in improving runtime stability remains to be evaluated.
 
 ## 8 — Lessons Learned
 
