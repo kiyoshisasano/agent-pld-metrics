@@ -54,7 +54,7 @@ Each capability introduces a distinct drift surface:
 
 ## 2.1 Deployment Context
 
-⚠️ This case study reflects a specific deployment environment:
+The integration scenario uses the following deployment assumptions:
 
 - Domain: SaaS customer support
 - Interaction style: Multi-turn troubleshooting and task execution
