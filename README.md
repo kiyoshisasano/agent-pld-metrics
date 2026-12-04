@@ -271,7 +271,7 @@ see `examples/reference_traces`
 > **⚠️ Note on Running Scripts**
 > Always run scripts from the **repository root directory** (where this README is located) to ensure `pld_runtime` is importable.
 >
-> ✅ `python quickstart/easy_pld_demo.py`
+> ✅ `python -m quickstart.easy_pld_demo`
 > ❌ `cd quickstart && python easy_pld_demo.py`
 
 ```bash
