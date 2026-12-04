@@ -11,9 +11,9 @@
 
 ## 🔎 What is PLD
 
-**Phase Loop Dynamics (PLD)** is a behavioral stability layer for multi-turn LLM systems.  
-It formalizes how systems **detect instability, attempt correction, verify recovery,  
-and resume execution** across long reasoning sequences.
+**Phase Loop Dynamics (PLD)** is a research framework for runtime stability in multi-turn LLM agent systems.
+
+It defines a phase model, event specifications, and metrics for analyzing drift, repair, recovery, and continuation. The long-term goal is to develop supervisory control mechanisms that use recovery evidence to guide execution decisions.
 
 > **Single responses measure quality.  
 > PLD measures stability across turns.**
@@ -114,9 +114,9 @@ These tools map directly to the PLD runtime loop:
 |---|---|
 | Drift | Atlas matcher detects failures from agent traces (17 patterns) |
 | Repair | Debugger generates fixes; `create_health_check()` enables self-healing in LangGraph |
-| Reentry | Debugger evaluates fix effectiveness (before/after) |
-| Continue | Agent resumes execution after verified recovery |
-| Outcome | Learning loop updates priorities for next cycle |
+| Reentry | Debugger supports before/after diagnostic comparison and provides a foundation for recovery assessment |
+| Continue | LangGraph health checks support retry and execution decisions; recovery-based supervisory control remains a research objective |
+| Outcome | Execution quality assessment, multi-run analysis, and CI regression detection |
 
 All three tools are MIT licensed and available on PyPI:
 
@@ -150,8 +150,8 @@ The maintainer functions primarily as:
 
 ## 🎯 Why PLD Exists
 
-> Multi-turn agents rarely fail because they *don't know something*—  
-> they fail because behavior becomes **unstable over time**.
+> In multi-turn agents, failures can emerge through changes in behavior over time, even when individual responses or actions appear reasonable.
+> Understanding how these failures develop, recur, and recover is a central challenge in runtime stability.
 
 Common patterns include:
 
@@ -166,7 +166,7 @@ PLD introduces a runtime behavioral contract:
 Drift → Repair → Reentry → Continue → Outcome
 ```
 
-This ensures alignment persists across turns — not just per isolated response.
+This provides a structured basis for analyzing alignment across turns, evaluating repair effectiveness, and studying the persistence of recovery.
 
 ---
 
