@@ -8,7 +8,7 @@ import pytest
 # ---------------------------------------------------------
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from pld_runtime import SimpleObserver
+from pld_runtime.ingestion.simple_observer import SimpleObserver
 
 def test_pld_runtime_is_alive():
     """
@@ -17,14 +17,14 @@ def test_pld_runtime_is_alive():
     If this fails, the installation is broken.
     """
     print("\n💡 Testing PLD Runtime initialization...")
-    
-    # 1. Create an Observer with an agent name
-    observer = SimpleObserver(agent_name="test_agent")
-    
+
+    # 1. Create an Observer for a session
+    observer = SimpleObserver("test_session")
+
     # 2. Assert that the instance is created correctly
     assert observer is not None
-    assert observer.agent_name == "test_agent"
-    
+    assert observer.session_id == "test_session"
+
     print("✅ PLD Runtime is ALIVE and working!")
 
 if __name__ == "__main__":
