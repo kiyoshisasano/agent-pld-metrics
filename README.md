@@ -275,10 +275,9 @@ see `examples/reference_traces`
 > ❌ `cd quickstart && python easy_pld_demo.py`
 
 ```bash
-python quickstart/easy_pld_demo.py      # Recommended: simplest demo using SimpleObserver
-python quickstart/hello_pld_runtime.py  # Schema-compliance drift detection demo
-python quickstart/run_minimal_engine.py # Multi-turn runtime loop example
-python quickstart/metrics_quickcheck/verify_metrics_local.py  # Validate PLD metrics
+python -m quickstart.easy_pld_demo      # Recommended: simplest demo using SimpleObserver
+python -m quickstart.hello_pld_runtime  # Schema-compliance drift detection demo
+python -m quickstart.run_minimal_engine # Multi-turn runtime loop example
 ```
 
 Next steps → `quickstart/README_quickstart.md`
