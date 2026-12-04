@@ -1,7 +1,7 @@
 ---
-title: "End-to-End Case Study: Stabilizing a SaaS Support Agent Using PLD Runtime"
+title: "End-to-End Case Study: Integrating PLD Runtime into a SaaS Support Agent"
 version: "1.1"
-status: "Reference Case Study"
+status: "Illustrative Case Study (not yet evaluated)"
 maintainer: "Kiyoshi Sasano"
 updated: "2025-01-26"
 visibility: "Public"
@@ -9,7 +9,7 @@ scope: "Research → Implementation → Observability → Outcome"
 ---
 
 # End-to-End Case Study  
-### *Applying PLD to a SaaS Support Agent: Observed Changes in Runtime Alignment*
+### *Applying PLD to a SaaS Support Agent: An Illustrative Integration Scenario*
 
 > **Version 1.1 Update**
 > - Synchronized taxonomy with Integration Recipes v1.1 (`D*`, `R*`, `RE*`, `OUT*`)
@@ -20,7 +20,7 @@ scope: "Research → Implementation → Observability → Outcome"
 
 ## 1 — Purpose & Motivation
 
-This case study demonstrates how **Phase Loop Dynamics (PLD)** improves a real-world multi-turn agent deployed in a SaaS customer support context.
+This case study illustrates how **Phase Loop Dynamics (PLD)** could be integrated into a multi-turn agent in a SaaS customer support context. The deployment conditions are assumed, and the effects have not yet been evaluated.
 
 Instead of preventing failure, PLD introduces:
 
@@ -181,7 +181,7 @@ Quantitative results require documented execution traces, measurement procedures
 
 The integration pattern provides a structured approach to drift detection, repair routing, recovery assessment, and continuation decisions. Its effectiveness in improving runtime stability remains to be evaluated.
 
-## 8 — Lessons Learned
+## 8 — Design Implications
 
 | Insight | Effect |
 |---------|--------|
@@ -193,16 +193,15 @@ The integration pattern provides a structured approach to drift detection, repai
 
 ## Final Summary
 
-With PLD, agent behavior becomes **governable**.
+PLD aims to make agent behavior **governable**.
 
-Errors are not model failures —  
-they are **runtime events with structured recovery paths.**
+It treats errors as **runtime events with structured recovery paths**, not only as model failures.
 
-The agent now demonstrates:
+With PLD integrated, the agent is expected to show the following, subject to evaluation:
 
 - predictable runtime behavior  
 - observable correction cycles  
-- stable long-horizon interaction  
+- stable long-horizon interaction
 
 ---
 
