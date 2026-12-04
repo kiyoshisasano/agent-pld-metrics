@@ -108,17 +108,9 @@ From the user's perspective:
 
 ---
 
-### 3.3 Metrics Snapshot (Before PLD)
+### 3.3 Baseline Evaluation
 
-| Metric | Value (Baseline) | Interpretation |
-|--------|------------------|----------------|
-| **PRDR** | `0.78` | Most failed responses repeat drift rather than recover |
-| **VRL** | `0.04` | Almost no visible repair messages |
-| **REI** | `0.00` | No measurable reentry success |
-
-> **Baseline summary:**  
-> The system works only when nothing goes wrong —  
-> and collapses when drift occurs.
+The baseline provides a comparison point for evaluating drift recurrence, repair behavior, and recovery outcomes after PLD integration.
 
 ---
 
