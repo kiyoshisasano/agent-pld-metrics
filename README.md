@@ -9,7 +9,7 @@
 
 ---
 
-## 🔎 What is PLD
+## What is PLD
 
 **Phase Loop Dynamics (PLD)** is a research framework for runtime stability in multi-turn LLM agent systems.
 
@@ -18,87 +18,38 @@ It defines a phase model, event specifications, and metrics for analyzing drift,
 > **Single responses measure quality.  
 > PLD measures stability across turns.**
 
-This repository contains **specifications, runtime components, examples, adoption resources, and evaluation patterns.**
+This repository contains **specifications, a reference runtime, examples, and evaluation materials.**
+
+> **Status: Exploratory / Candidate.** Specifications, taxonomy, and runtime conventions may change based on evaluation, implementation feedback, and research findings.
 
 ---
 
-## 🧭 Start Here Based on Your Role
+## Start Here Based on Your Role
 
-| You Are…                           | Recommended Entry Point                                                                                           |
+| You Are                           | Recommended Entry Point                                                                                           |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| 🧑‍💻 **Developer / Engineer**     | `quickstart/` → run `easy_pld_demo.py` for a concise high-level usage flow |
-| 🧪 **Researcher / Architect**      | `docs/` (Levels 1–3) → semantics, schema, taxonomy, runtime reasoning |
-| 🧑‍💼 **Product / Decision Maker** | `pitch/` → understand why multi-turn systems fail and how PLD stabilizes them |
-| 🧭 **Evaluating or Integrating**   | `examples/` and `analytics/` for patterns, metrics, and observational workflows |
-| 🤝 **Partner / Biz stakeholder preparing a PoC** | `governance/PLD_business_overview.md` and `governance/PoC_kickoff_guide.md` |
+| **Developer / Engineer**     | `quickstart/` → run `python -m quickstart.easy_pld_demo` for a concise usage flow |
+| **Researcher / Architect**      | `docs/` (Levels 1–3) → semantics, schema, taxonomy, runtime reasoning |
+| **Evaluating or Integrating**   | `examples/` and `analytics/` for patterns, metrics, and observational workflows |
 
 ---
 
-## ⚠️ Repository Maturity & Governance Model
-
-> **Status: Candidate — actively evolving.  
-> Behavioral patterns, taxonomy, and runtime conventions may continue to evolve based on implementation feedback.**
-
-Community feedback and field reports are encouraged.
-
----
-
-## 🛑 Scope of This Repository
-
-PLD follows a **Standard-First** philosophy, similar to protocols such as OpenTelemetry, OAuth, or Matrix.
+## Scope of This Repository
 
 ### This Repository **IS:**
 
-* **A Governance Standard:** Defining the logic and lifecycle of Drift → Repair → Reentry (Levels 1–3).
-* **A Reference Implementation:** Minimal runtime (`pld_runtime/`) to validate the specification.
-* **A Behavioral Contract:** Ensuring alignment across agents, frameworks, and evaluation pipelines.
+* **A specification:** the phase model and lifecycle of Drift → Repair → Reentry → Continue → Outcome (Levels 1–3).
+* **A reference implementation:** a minimal runtime (`pld_runtime/`) for exercising the specification.
+* **A research base:** metrics and evaluation materials for studying repair, recovery, and continuation.
 
 ### This Repository **IS NOT:**
 
-* ❌ A production SDK or turnkey agent framework
-* ❌ A batteries-included AI runtime with ecosystem integrations
-* ❌ A replacement for LangChain, LangGraph, Semantic Kernel, or AgentOps
-
-Such layers belong in **Level 4+ ecosystem extensions** — not inside the core repository.
-
-### 🧩 Where PLD Fits in the Agent Stack
-
-PLD is a **behavioral stability layer** that observes and governs system dynamics across turns.
-
-```
-┌───────────────────────────────────────────────┐
-│ Application Logic / Domain Tools / UX        │
-└───────────────────────────────────────────────┘
-                      ▲
-        ┌─────────────────────────────────┐
-        │      **PLD Runtime Layer**      │
-        │   (Behavioral Governance)       │
-        └─────────────────────────────────┘
-                      ▼
-┌───────────────────────────────────────────────┐
-│ LangGraph | Assistants API | Rasa | AgentOps │
-└───────────────────────────────────────────────┘
-                      ▼
-                Foundation Models
-```
-
-| Area                              | Owned by PLD? | Owner                       |
-| --------------------------------- | ------------- | --------------------------- |
-| Model inference                   | ❌             | Foundation model            |
-| Tool execution                    | ❌             | Agent / orchestrator        |
-| Memory strategy                   | ❌             | Framework or design pattern |
-| Behavioral stability across turns | ✔             | **PLD Runtime Layer**       |
-
-PLD can be **added, removed, or run in observer-mode** without altering existing business logic.
-
-```
-If your agent already works — PLD helps it stay stable.
-If your agent drifts — PLD makes the drift visible and recoverable.
-```
+* A production SDK or turnkey agent framework
+* A replacement for LangChain, LangGraph, Semantic Kernel, or AgentOps
 
 ---
 
-## 🔗 Concrete Implementations
+## Concrete Implementations
 
 The following repositories provide working tools for failure detection, diagnosis, repair support, and execution quality assessment. These capabilities address complementary aspects of the PLD research framework:
 
@@ -135,20 +86,7 @@ print(result["summary"]["execution_quality"]["status"])  # healthy / degraded / 
 
 ---
 
-### Maintainer Role & Change Boundary
-
-The maintainer functions primarily as:
-
-1. **Semantic Steward** — preserving the conceptual integrity of Drift/Repair semantics
-2. **Schema Governor** — maintaining Levels 1–3 as stable, versioned specification assets
-
-> **Contributors Welcome:**
-> Community contributions are encouraged — especially **Level-4 adapters**
-> (e.g., LangGraph nodes, RAG controllers, Semantic Kernel plug-ins, tracing exporters).
-
----
-
-## 🎯 Why PLD Exists
+## Why PLD Exists
 
 > In multi-turn agents, failures can emerge through changes in behavior over time, even when individual responses or actions appear reasonable.
 > Understanding how these failures develop, recur, and recover is a central challenge in runtime stability.
@@ -170,7 +108,7 @@ This provides a structured basis for analyzing alignment across turns, evaluatin
 
 ---
 
-## 🔁 The Runtime Loop
+## The Runtime Loop
 
 | Phase        | Purpose                    | Example Signals                     |
 | ------------ | -------------------------- | ----------------------------------- |
@@ -186,93 +124,84 @@ Visual summary:
 
 ---
 
-### ⚡ Runtime Modes: Observer vs. Governor
+### Runtime Modes: Observer vs. Governor
 
-You can deploy PLD in two architectural modes depending on your performance requirements:
+PLD describes two architectural modes:
 
-* **👀 Observer Mode (Async)**
-    * **Impact:** **0ms Latency** (Fire-and-forget).
-    * **Mechanism:** PLD operates parallel to the user response.
-    * **Use Case:** Monitoring, Analytics, Post-incident analysis.
+* **Observer Mode (Async)**
+    * Records PLD events for monitoring and analysis. Event processing can be performed asynchronously, depending on the integration. In the reference `SimpleObserver`, detectors run synchronously.
+    * Use cases: monitoring, analytics, post-incident analysis.
 
-* **🛡️ Governor Mode (Sync)**
-    * **Impact:** Intercepts & blocks actions before execution.
-    * **Mechanism:** PLD acts as a gatekeeper for high-risk actions.
-    * **Use Case:** Safety enforcement, Budget control, Autonomous agents.
+* **Governor Mode (Sync) — design stage**
+    * Intended to check and block high-risk actions before execution.
+    * A response-policy component exists (`pld_runtime/enforcement/response_policy.py`), but it is not yet connected to a path that blocks execution.
 
-👉 *See [`/docs/architecture/runtime_modes.md`](/docs/architecture/runtime_modes.md)*
+*See [`/docs/architecture/runtime_modes.md`](/docs/architecture/runtime_modes.md)*
 
 ---
 
-### 🛡️ Supported Repair Strategies
+### Repair Strategies
 
-PLD defines three authoritative patterns for fixing drift, allowing you to balance latency vs. safety:
+PLD distinguishes three repair patterns:
 
-| Strategy | Mechanism | Best For |
+| Strategy | Mechanism | Example Use |
 | :--- | :--- | :--- |
-| **Static Repair** | Rule-based / Regex fix | Schema errors (Zero latency) |
-| **Guided Repair** | LLM Self-Correction | Context/Tone drift |
-| **Human-in-the-Loop** | Governance Escalation | High-stakes financial ops |
+| **Static Repair** | Rule-based / regex fix | Schema errors |
+| **Guided Repair** | LLM self-correction | Context or tone drift |
+| **Human-in-the-Loop** | Escalation to a person | High-stakes operations |
 
-👉 *See [`/docs/concepts/03_repair_strategies.md`](/docs/concepts/03_repair_strategies.md)*
+*See [`/docs/concepts/03_repair_strategies.md`](/docs/concepts/03_repair_strategies.md)*
 
 ---
 
-### 🧪 Minimal Example: The Repair Loop in Action
+### Minimal Example: The Repair Loop in Action
 
 An illustrative hotel-search scenario showing how PLD represents drift detection, repair, evaluation, and continuation:
 
 ```jsonc
-// 1️⃣ Agent attempts API call — "parking" is missing
+// 1. Agent attempts API call — "parking" is missing
 {"event_type": "info", "log_class": "tool_call_attempt", "pld_event": false,
- "payload": {"args": {"amenities": ["wifi"]}}}  // ⚠️ parking omitted
+ "payload": {"args": {"amenities": ["wifi"]}}}  // parking omitted
 
-// 2️⃣ PLD detects violation (drift)
+// 2. PLD detects violation (drift)
 {"event_type": "drift_detected", "phase": "drift", "pld_event": true,
  "payload": {"status": "VIOLATION", "missing_constraints": ["parking"]}}
 
-// 3️⃣ PLD blocks continuation (paired with continue_allowed later)
+// 3. PLD blocks continuation (paired with continue_allowed later)
 {"event_type": "continue_blocked", "phase": "continue", "pld_event": true,
  "payload": {"block_reason_code": "MANDATORY_CONSTRAINT_OMISSION"}}
 
-// 4️⃣ PLD triggers repair (soft repair pattern)
+// 4. PLD triggers repair (soft repair pattern)
 {"event_type": "repair_triggered", "phase": "repair", "pld_event": true,
  "payload": {"repair_code": "soft_repair_triggered",
              "repair_context": {"missing_constraint": "parking"}}}
 
-// 5️⃣ Agent retries with fix
+// 5. Agent retries with fix
 {"event_type": "info", "log_class": "tool_call_attempt", "pld_event": false,
- "payload": {"args": {"amenities": ["wifi", "parking"]}}}  // ✅ Fixed
+ "payload": {"args": {"amenities": ["wifi", "parking"]}}}  // fixed
 
-// 6️⃣ PLD evaluates and passes (reentry check)
+// 6. PLD evaluates and passes (reentry check)
 {"event_type": "evaluation_pass", "phase": "outcome", "pld_event": true,
  "payload": {"check_kind": "drift_check", "status": "PASS"}}
 
-// 7️⃣ PLD allows continuation (completion of repair loop)
+// 7. PLD allows continuation (completion of repair loop)
 {"event_type": "continue_allowed", "phase": "continue", "pld_event": true,
  "payload": {"approved_call_id": "call_2a3b4c5d"}}
 ```
 
-| Stage                 | Before PLD              | After PLD                          |
-| --------------------- | ----------------------- | ---------------------------------- |
-| Tool call             | `"amenities": ["wifi"]` | `"amenities": ["wifi", "parking"]` |
-| Phase                 | `drift → repair`        | `reentry → continue`               |
-| User intent alignment | ❌ broken                | ✅ restored                         |
+The re-check in step 6 confirms that the detected violation was resolved. Whether this is sufficient evidence of recovery — for example, that other constraints still hold and the recovery persists — is an open research question.
 
-see `examples/reference_traces`
-
-> This demonstrates the full PLD loop:  
-> **Agent attempt** → **Drift detected** → **Repair** → **Verification** → **Resume**
+See `examples/reference_traces`.
 
 ---
 
-## ⚡ Quickstart — Run PLD in Under 10 Seconds
+## Quickstart
 
-> **⚠️ Note on Running Scripts**
-> Always run scripts from the **repository root directory** (where this README is located) to ensure `pld_runtime` is importable.
+> **Note on Running Scripts**
+> Run scripts from the **repository root directory** (where this README is located) so that `pld_runtime` is importable.
 >
-> ✅ `python -m quickstart.easy_pld_demo`
-> ❌ `cd quickstart && python easy_pld_demo.py`
+> Correct: `python -m quickstart.easy_pld_demo`
+> Incorrect: `cd quickstart && python easy_pld_demo.py`
 
 ```bash
 python -m quickstart.easy_pld_demo      # Recommended: simplest demo using SimpleObserver
@@ -282,27 +211,17 @@ python -m quickstart.run_minimal_engine # Multi-turn runtime loop example
 
 Next steps → `quickstart/README_quickstart.md`
 
-### 🚀 Quickstart Scripts Guide
-* **`easy_pld_demo.py`:** Easiest entry point. Shows the "3-line integration" pattern.
-* **`hello_pld_runtime.py`:** Demonstrates built-in schema drift detection (e.g., missing keys).
-* **`run_minimal_engine.py`:** Runs a multi-turn simulation to show the full phase loop.
+Minimal usage (from `quickstart/easy_pld_demo.py`):
 
-From quickstart/easy_pld_demo.py
-### ⚡ Integrate PLD in 3 lines:  
+```python
+from pld_runtime.ingestion.simple_observer import SimpleObserver
 
-from pld_runtime import SimpleObserver  
-
-1. Wrap your agent (Observer Mode)  
-pld = SimpleObserver(agent_name="my_agent")  
-
-2. Log interaction  
-pld.log_turn(user_input="...", agent_output="...")  
-
-3. Check for drift (Automatic)  
--> Events are emitted to .jsonl automatically  
+observer = SimpleObserver("session-001")
+observer.log_turn("user", "Hello", "Hi there")  # emits a PLD event (stdout by default)
+```
 
 <details>
-<summary>🧪 Built-In Runtime Detectors (Experimental)</summary>
+<summary>Built-In Runtime Detectors (Experimental)</summary>
 
 PLD Runtime includes **Level-5 built-in detectors**, allowing you to experience drift detection in Quickstart without writing custom detection logic.
 
@@ -323,7 +242,7 @@ These detectors:
 
 ---
 
-## 🏛 Architecture: The PLD Level Model
+## Architecture: The PLD Level Model
 
 | Level                  | Meaning                            | Folder                                    |
 | ---------------------- | ---------------------------------- | ----------------------------------------- |
@@ -335,40 +254,37 @@ These detectors:
 
 ---
 
-## 📂 Repository Guide
+## Repository Guide
 
 ```
 quickstart/     → start here (code, demos, and built-in drift detectors)
 pld_runtime/    → runtime reference implementation
 docs/           → specifications (L1-3) & architecture (L4-5)
-docs/labs/      → non-normative experiments (e.g., semantic cache behavior benchmark)
+docs/labs/      → non-normative experiments
 analytics/      → evaluation datasets & reports
-governance/     → collaboration, roles, and PoC protocols
+examples/       → reference traces, dashboard, LangGraph integration example
+governance/     → early drafts for future collaboration and PoC planning (not in active use)
+pitch/          → early drafts of explanatory materials (not in active use)
 ```
 
 Full structure → `SUMMARY.md`
 
 ---
 
-## 📈 Observability
+## Observability
 
-Once structured events flow, the system becomes measurable:
-
-<img src="docs/metrics/visuals/dashboard_mockup.svg" width="100%" alt="PLD Analytics Dashboard View" />
+PLD defines metrics for repair and recovery:
 
 * **PRDR — Post-Repair Drift Recurrence**
 * **VRL — Recovery Latency**
 * **FR — Failover Recurrence Index**
 
-Metrics cookbook → `docs/metrics/pld_operational_metrics_cookbook.md`
+Metrics cookbook → `docs/metrics/pld_operational_metrics_cookbook.md`  
+Dashboard concept (mockup) → `docs/metrics/visuals/dashboard_mockup.svg`
 
 #### Text-based Metrics Dashboard (Experimental)
 
-A minimal console dashboard is available at `examples/dashboard/app.py`.  
-A sample CLI metrics summary output is available in  
-`examples/dashboard/metrics_cli_summary_demo.txt`.  
-
-Usage:
+A minimal console dashboard is available at `examples/dashboard/app.py`.
 
 ```bash
 python examples/dashboard/app.py                              # Use demo events file
@@ -378,39 +294,24 @@ python examples/dashboard/app.py --no-sessions                # Metrics summary 
 
 ---
 
-## 🧪 PLD is most useful when:
+## When PLD Is Most Relevant
 
-PLD is most useful when:
+- an interaction involves multiple execution steps or retries  
+  (e.g., tool calls, retrieval, validation, correction)
 
-✔ an interaction involves multiple execution steps or retries  
-  (e.g., tool calls, retrieval, validation, correction)  
+- state or intent must remain consistent across those steps  
 
-✔ state or intent must remain consistent across those steps  
-  — even within a single user session  
+- failures are detected and corrected during execution,  
+  not only after a response is returned
 
-✔ failures are detected and corrected during execution,  
-  not only after a response is returned  
-
-Less relevant for:  
-⚠ single-shot Q&A with no intermediate state  
-⚠ fully deterministic scripted flows
+Less relevant for single-shot Q&A or fully deterministic scripted flows.
 
 ---
 
-## 🔌 Integrations
-
-Compatible with:
-
-* LangGraph
-* Assistants API
-* Rasa
-* Swarm
-* Custom orchestration
-
-Vendor-neutral — only a runtime behavioral contract.
+## Integration Example
 
 **Observer-Mode Integration Example (Experimental)**  
-A minimal reference integration is available under `examples/langgraph_assistants/`.
+A minimal reference integration with LangGraph is available under `examples/langgraph_assistants/`.
 
 ```bash
 export OPENAI_API_KEY=your_key_here
@@ -420,83 +321,20 @@ python examples/langgraph_assistants/run.py
 
 ---
 
-## 📁 Collaboration & PoC Starter Materials
+## Related Resources
 
-If you are preparing a shared Proof-of-Concept (PoC) or collaborating with partner organizations,  
-the **`governance/`** folder provides business-friendly materials to help teams begin quickly and stay aligned.
-
-Recommended entry points:
-
-| Purpose | File |
-|--------|------|
-| 1-page business introduction | `governance/PLD_business_overview.md` |
-| PoC kickoff guide (Biz-friendly) | `governance/PoC_kickoff_guide.md` |
-| Lightweight templates (scope, session review sheet, submission format) | `governance/starter_kit/` |
-
-These resources enable both sides to:
-
-- agree on scope and expectations  
-- collect 5–10 representative sessions  
-- run the first joint review using consistent terminology  
-- collaborate without requiring PLD technical expertise
-
-Use these materials when beginning a PoC, onboarding partners, or aligning multi-team PLD adoption.
+* **Vocabulary mapping:** informal terms ("going off-track", "looping", "bad tool call") ↔ PLD terminology → [Practitioner_Vocabulary_Mapping_Guide.md](./Practitioner_Vocabulary_Mapping_Guide.md)
+* **Companion repository (no PLD terminology):** instability phenomena such as early instability signals, trace divergence, and post-correction relapse → https://github.com/kiyoshisasano/agent-instability-notes
 
 ---
 
-## 🗂 Practitioner Resources
+## Feedback
 
-### Vocabulary Mapping
-
-Practitioners often describe failures using informal terms such as:
-
-- "wobble"
-- "going off-track"
-- "slow degradation"
-- "looping"
-- "bad tool call"
-
-PLD describes the same phenomena with formal lifecycle terminology.
-
-A complete **practitioner ↔ PLD vocabulary mapping** is available here:
-
-📄 [Practitioner_Vocabulary_Mapping_Guide.md](./Practitioner_Vocabulary_Mapping_Guide.md)
-
-Use this guide when interpreting PLD metrics, trace patterns, or stability reports.
-
-### Companion Repository (PLD-Free Explanation)
-
-If you prefer explanations of instability phenomena **without PLD terminology**  
-(e.g., *early instability signals*, *trace divergence*, *post-correction relapse*, *latency gaps*),  
-see the companion repository:
-
-👉 **https://github.com/kiyoshisasano/agent-instability-notes**
-
-This companion repo is ideal for engineers, observability teams, and applied ML practitioners  
-who want to understand the behavioral ideas before adopting PLD's formal vocabulary.
+Feedback, questions, and shared traces are welcome via [GitHub Issues](https://github.com/kiyoshisasano/agent-pld-metrics/issues). See `CONTRIBUTING.md`.
 
 ---
 
-## 🌱 Community & Support
-
-PLD is actively evolving, and real-world usage and shared traces play a key role in refinement.
-
-* 📣 Discussions: [GitHub Discussions](https://github.com/kiyoshisasano/phase-loop-dynamics/discussions)
-* 🐛 Issues: [GitHub Issues](https://github.com/kiyoshisasano/phase-loop-dynamics/issues)
-
-⭐ Want to contribute? Look for **"good first issue"** labels or start a discussion.  
-Even small contributions (examples, tests, docs, traces) are valuable.
-
-See: `CONTRIBUTING.md`
-
----
-
-## 📌 Project Information
-
-### Current Phase
-
-This repository is currently in an **Exploratory / Candidate Stage**.  
-Components may evolve based on evaluation, implementation feedback, and research findings.
+## Project Information
 
 ### License & Attribution
 
@@ -510,15 +348,9 @@ Full details: `LICENSES/OVERVIEW.md`
 ### Trademark Statement
 
 "Phase Loop Dynamics" and "PLD" are names and identifiers associated with the work of **Kiyoshi Sasano** and are treated as common-law trademarks.  
-➡ `LICENSES/TRADEMARK_POLICY.md`
+Details: `LICENSES/TRADEMARK_POLICY.md`
 
 ### Maintainer
 
 **Maintainer:** Kiyoshi Sasano  
 © 2026 — All rights reserved where applicable.
-
----
-
-> **PLD is behavioral infrastructure —
-> it ensures alignment persists *across interaction*,
-> not just at initialization.**
